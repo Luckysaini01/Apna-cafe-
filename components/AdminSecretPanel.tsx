@@ -7,6 +7,7 @@ import { MenuManager } from "@/components/admin/MenuManager";
 type DashboardOrder = {
   id: string;
   orderNumber: number;
+  customerCode: string | null;
   status: string;
   paymentStatus: string;
   total: number | string;
@@ -95,6 +96,7 @@ function OrderTable({
         <thead className="bg-[#fffaf2] text-[#60452f]">
           <tr>
             <th className="px-5 py-3 font-semibold">Order</th>
+            <th className="px-5 py-3 font-semibold">Customer ID</th>
             <th className="px-5 py-3 font-semibold">Table</th>
             <th className="px-5 py-3 font-semibold">Items</th>
             <th className="px-5 py-3 font-semibold">Total</th>
@@ -109,6 +111,9 @@ function OrderTable({
             <tr key={order.id} className="border-t border-[#f2e6d3]">
               <td className="whitespace-nowrap px-5 py-4 font-semibold text-[#402516]">
                 #{order.orderNumber}
+              </td>
+              <td className="whitespace-nowrap px-5 py-4 font-mono text-xs text-[#60452f]">
+                {order.customerCode ?? "—"}
               </td>
               <td className="whitespace-nowrap px-5 py-4">
                 {order.table ? `Table ${order.table.number}` : "Takeaway"}

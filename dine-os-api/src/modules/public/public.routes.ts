@@ -190,6 +190,7 @@ router.post("/:slug/orders", async (req, res) => {
   const schema = z.object({
     qrToken: z.string().min(1).optional(),
     tableSession: z.string().min(1).optional(),
+    customerCode: z.string().trim().regex(/^CUST-[A-F0-9]{16}$/).optional(),
     note: z.string().optional(),
     items: z.array(itemSchema).min(1),
   }).refine((payload) => Boolean(payload.qrToken) !== Boolean(payload.tableSession), {
@@ -284,6 +285,7 @@ router.post("/:slug/orders", async (req, res) => {
       data: {
         tenantId: tenant.id,
         tableId: table.id,
+        customerCode: payload.customerCode,
         orderNumber,
         status: "PENDING",
         paymentStatus: "UNPAID",

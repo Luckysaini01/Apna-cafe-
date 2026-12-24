@@ -85,6 +85,7 @@ router.get(
           select: {
             id: true,
             orderNumber: true,
+            customerCode: true,
             status: true,
             paymentStatus: true,
             total: true,
@@ -100,6 +101,7 @@ router.get(
           select: {
             id: true,
             orderNumber: true,
+            customerCode: true,
             status: true,
             paymentStatus: true,
             total: true,
@@ -114,6 +116,7 @@ router.get(
           select: {
             id: true,
             orderNumber: true,
+            customerCode: true,
             status: true,
             paymentStatus: true,
             total: true,

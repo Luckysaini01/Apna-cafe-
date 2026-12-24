@@ -149,6 +149,7 @@ model Order {
   tenantId      String
   tableId       String?
   customerId    String?
+  customerCode  String?
   handledById   String?
   orderType     OrderType     @default(DINE_IN)
   status        OrderStatus   @default(PENDING)
@@ -173,6 +174,7 @@ model Order {
   @@unique([tenantId, orderNumber])
   @@index([tenantId, status])
   @@index([tenantId, placedAt])
+  @@index([tenantId, customerCode])
 }
 
 model OrderItem {

@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { formatRupees } from "@/lib/menu";
 import { buildUpiUri, generateUpiQrDataUrl } from "@/lib/payment";
+import { getOrCreateCustomerId } from "@/lib/customer-id";
 import {
   buildOrderMessage,
   buildPlacedOrderMessage,
@@ -70,6 +71,7 @@ export function CartDrawer({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [placedOrder, setPlacedOrder] = useState<{
     orderNumber: number;
+    customerCode: string;
     total: number;
     upiUri: string | null;
     upiQrDataUrl: string | null;
@@ -106,11 +108,13 @@ export function CartDrawer({
     setIsSubmitting(true);
 
     try {
+      const customerCode = getOrCreateCustomerId();
       const response = await fetch(`${API_URL}/v1/public/${encodeURIComponent(tenantSlug)}/orders`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...(qrToken ? { qrToken } : { tableSession }),
+          ...(customerCode ? { customerCode } : {}),
           items: items.map((item) => ({
             ...(item.sku ? { sku: item.sku } : { menuItemId: item.id }),
             quantity: item.qty,
@@ -167,6 +171,7 @@ export function CartDrawer({
 
       setPlacedOrder({
         orderNumber: confirmedOrder.orderNumber,
+        customerCode: customerCode ?? "Unavailable",
         total: Number(confirmedOrder.total),
         upiUri,
         upiQrDataUrl,
@@ -201,6 +206,9 @@ export function CartDrawer({
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 pb-5">
             <p role="status" className="rounded-xl bg-emerald-50 px-4 py-3 text-center text-sm font-semibold text-emerald-800">
               Your order is in the cafe&apos;s admin panel. Payment will be confirmed by staff.
+            </p>
+            <p className="rounded-xl border border-[#eadbc4] bg-white px-4 py-3 text-center text-xs text-[#60452f]">
+              Customer ID <span className="ml-1 font-mono font-bold text-[#402516]">{placedOrder.customerCode}</span>
             </p>
 
             {placedOrder.upiUri ? (
