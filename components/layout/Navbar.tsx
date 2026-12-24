@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -35,7 +36,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+        <div className="flex shrink-0 items-center gap-0 sm:gap-1">
           {links.map((link) => {
             const active =
               link.href === "/"
@@ -48,7 +49,7 @@ export function Navbar() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-2 py-2 text-xs font-semibold transition min-[380px]:px-2.5 min-[380px]:text-sm sm:px-4",
+                  "rounded-full px-1.5 py-2 text-[11px] font-semibold transition min-[380px]:px-2 min-[380px]:text-xs sm:px-4 sm:text-sm",
                   active
                     ? "bg-[#6b4226] text-white"
                     : "text-[#60452f] hover:bg-[#f1e5d3]",
