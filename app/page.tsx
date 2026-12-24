@@ -40,7 +40,7 @@ export default function Home() {
               { title: "Momo mood", note: "Steamed, fried, shared", src: "/menu/momos-assorted.jpg", tone: "bg-[#e7c6a6]" },
               { title: "Pizza party", note: "One more slice? Always.", src: "/menu/pizza-paneer.jpg", tone: "bg-[#d8d6b8]" },
             ].map((category) => (
-              <Link key={category.title} href="/menu" className={`group relative isolate flex min-h-44 items-end overflow-hidden rounded-2xl p-5 text-white shadow-sm sm:min-h-52 ${category.tone}`}>
+              <Link key={category.title} href="/order" className={`group relative isolate flex min-h-44 items-end overflow-hidden rounded-2xl p-5 text-white shadow-sm sm:min-h-52 ${category.tone}`}>
                 <Image src={category.src} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#25140c]/80 via-[#25140c]/15 to-transparent" />
                 <div className="flex w-full items-end justify-between gap-3">

@@ -27,10 +27,10 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href="/menu"
+              href="/order"
               className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[#402516] px-6 text-sm font-bold text-[#fff8e7] shadow-[0_10px_24px_rgba(64,37,22,0.18)] transition hover:-translate-y-0.5 hover:bg-[#6b4226]"
             >
-              Order online
+              Choose table & order
               <span className="flex size-7 items-center justify-center rounded-full bg-[#e6b849] text-[#402516] transition group-hover:translate-x-0.5">
                 <ArrowRight aria-hidden="true" size={15} />
               </span>

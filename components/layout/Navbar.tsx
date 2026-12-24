@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Coffee } from "lucide-react";
+import { Coffee, ShoppingBag } from "lucide-react";
 import { CAFE } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+  { href: "/gallery", label: "Gallery", visibility: "hidden min-[380px]:inline-flex" },
+  { href: "/contact", label: "Contact", visibility: "hidden min-[480px]:inline-flex" },
 ];
 
 export function Navbar() {
@@ -50,6 +50,7 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "rounded-full px-1.5 py-2 text-[11px] font-semibold transition min-[380px]:px-2 min-[380px]:text-xs sm:px-4 sm:text-sm",
+                  link.visibility,
                   active
                     ? "bg-[#6b4226] text-white"
                     : "text-[#60452f] hover:bg-[#f1e5d3]",
@@ -59,6 +60,19 @@ export function Navbar() {
               </Link>
             );
           })}
+          <Link
+            href="/order"
+            aria-current={pathname.startsWith("/order") ? "page" : undefined}
+            className={cn(
+              "ml-1 inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-[11px] font-bold transition sm:ml-2 sm:min-h-10 sm:gap-2 sm:px-4 sm:text-sm",
+              pathname.startsWith("/order")
+                ? "bg-[#6b4226] text-white"
+                : "bg-[#e6b849] text-[#402516] hover:bg-[#f0ca6c]",
+            )}
+          >
+            <ShoppingBag aria-hidden="true" size={15} />
+            Order
+          </Link>
         </div>
       </nav>
     </header>

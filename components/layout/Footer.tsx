@@ -14,6 +14,9 @@ export function Footer() {
           <Link className="hover:text-white" href="/menu">
             Menu
           </Link>
+          <Link className="hover:text-white" href="/order">
+            Order online
+          </Link>
           <Link className="hover:text-white" href="/contact">
             Contact
           </Link>
